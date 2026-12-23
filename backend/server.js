@@ -13,15 +13,17 @@ dotenv.config();
 const app = express();
 const server = http.createServer(app);
 
-// Allow local development and deployed frontend
+// Allowed frontend URLs
 const allowedOrigins = [
   "http://localhost:5173",
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  "https://notenest-frontend-egkq.onrender.com"
+];
 
 // Middleware
 app.use(cors({
-  origin: allowedOrigins
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
 }));
 
 app.use(express.json());
@@ -30,12 +32,15 @@ app.use(express.json());
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "DELETE"]
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
   }
 });
 
+// Make Socket.IO available in routes
 app.set("io", io);
 
+// Socket connection
 io.on("connection", (socket) => {
   console.log("A client connected:", socket.id);
 
