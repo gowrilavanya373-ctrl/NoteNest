@@ -19,7 +19,7 @@ const allowedOrigins = [
   "https://notenest-frontend-egkq.onrender.com"
 ];
 
-// Middleware
+// CORS configuration
 app.use(cors({
   origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE"],
