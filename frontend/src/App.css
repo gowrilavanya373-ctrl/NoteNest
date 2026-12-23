@@ -1,0 +1,522 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f7fb;
+  color: #333;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* =========================
+   MAIN APP
+========================= */
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  width: 100%;
+  padding: 20px 5%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-text {
+  color: #777;
+  font-size: 14px;
+}
+
+/* =========================
+   EXPORT BUTTONS
+========================= */
+
+.export-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.export-button {
+  padding: 10px 16px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.export-button:hover {
+  background: #333;
+  color: white;
+}
+
+.add-button {
+  padding: 12px 18px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.add-button:hover {
+  background: #555;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.welcome h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+  color: #292929;
+}
+
+.welcome p {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 25px;
+  background: white;
+}
+
+.search:focus {
+  border-color: #777;
+}
+
+/* =========================
+   TOOLBAR AND TAGS
+========================= */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.toolbar h2 {
+  font-size: 22px;
+  color: #333;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #555;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.tag.active {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+/* =========================
+   NOTES GRID
+========================= */
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* =========================
+   NOTE CARDS
+========================= */
+
+.note-card {
+  padding: 22px;
+  border-radius: 14px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow-wrap: anywhere;
+}
+
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.note-card.yellow {
+  background: #fff6cf;
+}
+
+.note-card.pink {
+  background: #ffe3ed;
+}
+
+.note-card.blue {
+  background: #e2edff;
+}
+
+.note-card.green {
+  background: #e0f5e5;
+}
+
+.note-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #555;
+  font-size: 13px;
+}
+
+.note-top button,
+.note-bottom button {
+  padding: 7px 11px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.note-top button:hover,
+.note-bottom button:hover {
+  background: white;
+}
+
+.note-card h3 {
+  font-size: 20px;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.note-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.note-tags span {
+  font-size: 12px;
+  color: #555;
+}
+
+.note-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.note-bottom small {
+  color: #777;
+}
+
+.note-bottom div {
+  display: flex;
+  gap: 6px;
+}
+
+/* =========================
+   EMPTY AND ERROR MESSAGES
+========================= */
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: #888;
+  font-size: 15px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.note-form {
+  width: 100%;
+  max-width: 550px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-form h2 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.note-form label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #444;
+}
+
+.note-form input,
+.note-form textarea,
+.note-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+.note-form input:focus,
+.note-form textarea:focus,
+.note-form select:focus {
+  border-color: #777;
+}
+
+.note-form textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* =========================
+   MARKDOWN EDIT AND PREVIEW
+========================= */
+
+.markdown-toolbar {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.markdown-toolbar button {
+  padding: 8px 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.markdown-toolbar button.markdown-active {
+  background: #333;
+  color: white;
+}
+
+.markdown-preview {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3 {
+  margin: 12px 0;
+}
+
+.markdown-preview p {
+  margin: 8px 0;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  padding-left: 25px;
+  margin: 8px 0;
+}
+
+.markdown-preview strong {
+  font-weight: bold;
+}
+
+.markdown-editor-preview {
+  min-height: 120px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.form-buttons button {
+  padding: 11px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.form-buttons .save-button {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+.form-buttons .save-button:hover {
+  background: #555;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .export-buttons {
+    justify-content: flex-start;
+  }
+
+  .main {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+  }
+
+  .note-form {
+    padding: 20px;
+  }
+
+  .form-buttons {
+    flex-wrap: wrap;
+  }
+}
