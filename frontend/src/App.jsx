@@ -5,7 +5,7 @@ import { jsPDF } from "jspdf";
 import "./App.css";
 import { io } from "socket.io-client";
 
-const API_URL = "http://localhost:5000/notes";
+const API_URL = "https://notenest-backend-lllq.onrender.com/notes";
 
 function App() {
   const [notes, setNotes] = useState([]);
@@ -56,7 +56,7 @@ function App() {
 
   // LIVE SYNCHRONISATION using Socket.IO
   useEffect(() => {
-    const socket = io("http://localhost:5000");
+    const socket = io("https://notenest-backend-lllq.onrender.com");
 
     socket.on("note:created", (newNote) => {
       setNotes((prev) => {
